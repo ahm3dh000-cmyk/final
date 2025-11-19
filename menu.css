@@ -1,0 +1,509 @@
+/* بدايه الدوك تايب او البادي */
+
+/* Body & Fonts */
+body {
+    background-color: #fff8e7;
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    scroll-behavior: smooth;
+}
+
+/* نهايه الدوك تايب او البادي */
+/* __________________________________________________________________________________________________________________________________ */
+
+
+
+
+
+/* بدايه الناف بار */
+
+/* Navbar Buttons */
+.btns .btn {
+    background-color: #8b0000;
+    color: #ffe29f;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: 0.3s ease, transform 0.3s ease;
+    margin: 5px;
+    text-decoration: none;
+}
+
+/* زر الهامبورجر */
+.hamburger-btn {
+    width: 40px;
+    height: 35px;
+    background: #8b0000;
+    border: none;
+    border-radius: 10px;
+    padding: 6px;
+    display: none; /* يظهر فقط في الموبايل */
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.hamburger-btn .bar {
+    height: 4px;
+    width: 100%;
+    background: #ffe29f;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* حركة X عند الفتح */
+.hamburger-btn.active .bar:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+}
+.hamburger-btn.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger-btn.active .bar:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+/* إخفاء اللينكات في الموبايل */
+@media (max-width: 768px) {
+    .hamburger-btn {
+        display: flex;
+    }
+
+    .btns {
+        display: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .btns.show {
+        display: block;
+        animation: fadeIn 0.3s ease forwards;
+    }
+
+    .btns .btn {
+        display: block;
+        margin: 10px auto;
+        width: 90%;
+    }
+}
+
+/* أنيميشن بسيط */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+
+
+
+
+.btns .btn:hover {
+    background-color: #ffe29f;
+    color: #8b0000;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* نهايه الناف بار */
+/* ______________________________________________________________________________________________________________________________ */
+
+
+
+
+
+/* بدايه الهيرو سيكشن */
+
+/* Logo Section */
+.logo img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.logo img:hover {
+    transform: rotate(10deg) scale(1.05);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Welcome Text */
+.welcome-text p {
+    font-size: 1.4rem;
+    color: #8b0000;
+    background-color: #ffb347;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    text-align: center;
+    padding: 10px;
+    border-radius: 20px;
+    animation: fadeInUp 1s ease forwards;
+}
+
+
+#typing-text {
+  border-right: 2px solid #ffb347;
+  display: inline;
+  padding-right: 2px;
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { border-color: transparent; }
+  50% { border-color: #ffb347; }
+}
+
+
+
+/* نهايه الهيرو سيكشن */
+/* ___________________________________________________________________________________________________________________________________ */
+
+
+
+
+
+
+/* بدايه الكاردات */
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Menu Cards */
+.menu-card {
+    background-color: #8b0000;
+    color: #ffe29f;
+    border-radius: 12px;
+    border: 2px solid #ffe29f;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    padding: 20px;
+}
+.menu-card:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* Card Titles */
+.card-category-title {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ffe29f;
+    padding-bottom: 8px;
+    transition: color 0.3s ease;
+}
+.card-category-title:hover {
+    color: #ffe29f;
+}
+
+/* Menu Items */
+.menu-items {
+    padding-inline-start: 0;
+}
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px dashed #ffe29f;
+    transition: background 0.3s ease;
+}
+.menu-item:last-child {
+    border-bottom: none;
+}
+.menu-item:hover {
+    background-color: rgba(255, 245, 92, 0.2);
+}
+.item-name {
+    font-weight: 400;
+}
+.item-price {
+    font-weight: 700;
+    background-color: #ffe29f;
+    color: #8b0000;
+    padding: 3px 8px;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+.menu-item:hover .item-price {
+    transform: scale(1.1);
+}
+.menu-item.special .item-name,
+.menu-item.special .item-price {
+    font-weight: 700;
+}
+
+/* نهايه الكاردات  */
+/* _________________________________________________________________________________________________________________________________ */
+
+
+
+
+
+
+
+/* بدايه الكارد بتاعت الفرع */
+
+.branch-info {
+    background: linear-gradient(135deg, #ffe29f, #ffb347);
+    color: #8b0000;
+    border-radius: 25px;
+    width: 80%;
+    height: auto;
+    min-height: 300px;
+    max-width: 1000px;
+    margin: 20px auto 40px auto;
+    padding: 30px 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25), inset 0 0 10px rgba(255,255,255,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.branch-info:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35), inset 0 0 15px rgba(255,255,255,0.4);
+}
+.branch-info h3 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 5px rgba(255,255,255,0.6);
+}
+.branch-info p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+} 
+
+.num {
+    text-decoration: underline;
+    color: #8b0000;
+
+}
+
+
+.branch-info p::before {
+    content: "📌 ";
+}
+.branch-info p span {
+    display: inline-block;
+    margin-right: 15px;  /* الفارق بين العناصر */
+}
+
+/* نهايه الكارد بتاعت الفرع */
+/* ____________________________________________________________________________________________________________________________________ */
+
+
+
+
+
+
+/* بدايه الفوتر */
+
+/* Footer */
+.footer {
+    background-color: #8b0000;
+    color: #ffe29f;
+    width: 90%;
+    max-width: 1500px;
+    height: auto;
+    min-height: 125px;
+    margin-bottom: 25px;
+    padding: 30px 20px;
+    transition: background 0.3s ease;
+    border-radius: 20px;
+}
+.footer:hover {
+    background-color: #8b0000;
+}
+.footer .social-icons a {
+    color: #ffe29f;
+    
+}
+
+.dev {
+    direction: ltr; /* Right-To-Left */
+}
+
+.name11 {
+    background-color: #000000;
+    color: #055f9b;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.name22 {
+    background-color: #000000;
+    color: #055f9b;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+/* Hover لأسماء المطورين */
+.name11:hover,
+.name22:hover {
+    background-color: #ffe29f; /* خلفية فاتحة */
+    color: #8b0000;            /* لون النص */
+    transform: scale(1.1);     /* يكبر شوية */
+    transition: 0.3s ease;     /* تأثير سلس */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* ظل بسيط */
+}
+/* نهايه الفوتر */
+/* ____________________________________________________________________________________________________________________________ */
+
+
+
+
+
+/* بدايه الريسبونسيف */
+
+/*  الريسبونسيف للموبيلات الصغيره */
+
+@media (max-width: 480px) {
+
+    /* اللوجو */
+    .logo img {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* نص الترحيب */
+    .welcome-text p {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    /* الكروت */
+    .menu-card {
+        padding: 15px;
+    }
+    .card-category-title {
+        font-size: 1.3rem;
+    }
+    .menu-item {
+        padding: 8px 10px;
+    }
+    .item-price {
+        padding: 2px 6px;
+    }
+
+    /* معلومات الفرع */
+    .branch-info {
+        width: 95%;
+        height: auto;
+        padding: 20px 10px;
+    }
+    .branch-info h3 {
+        font-size: 1.5rem;
+    }
+    .branch-info p {
+        font-size: 1rem;
+    }
+
+    /* الفوتر */
+    .footer {
+        width: 95%;
+        height: auto;
+        padding: 15px 5px;
+    }
+}
+
+
+/* ريسبونسيف للموبيلات العاديه */
+
+@media (max-width: 768px) {
+
+    /* أزرار النافبار */
+    .btns .btn {
+        width: 90%;
+        margin: 8px auto;
+        display: block;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    /* اللوجو */
+    .logo img {
+        width: 140px;
+        height: 140px;
+    }
+
+    /* الكروت */
+    .menu-card {
+        padding: 18px;
+    }
+    .card-category-title {
+        font-size: 1.4rem;
+    }
+
+    /* معلومات الفرع */
+    .branch-info {
+        width: 90%;
+        height: auto;
+        padding: 25px;
+    }
+    .branch-info p span {
+        display: block;
+        margin: 8px 0;
+    }
+
+    /* الفوتر */
+    .footer {
+        width: 90%;
+        height: auto;
+        padding: 20px 10px;
+        text-align: center;
+    }
+}
+
+
+/* ريسبونسيف تابلت */
+
+@media (max-width: 992px) {
+
+    /* أزرار النافبار */
+    .btns .btn {
+        font-size: 15px;
+        padding: 10px;
+        flex-wrap: nowrap;
+        width: 78px;
+    }
+     
+
+    /* الكروت */
+    .menu-item {
+        padding: 10px;
+    }
+
+    /* معلومات الفرع */
+    .branch-info {
+        width: 85%;
+        height: auto;
+    }
+}
+
+/* ريسبونسيف لاب */
+
+@media (max-width: 1200px) {
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .menu-card {
+        padding: 20px;
+    }
+}
+/* نهايه الريسبونسيف */
+/* _____________________________________________________________________________________________________________________________________ */

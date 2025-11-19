@@ -1,0 +1,147 @@
+/*=============================*/
+/* = VARIABLES = */
+/*=============================*/
+:root {
+    --red-800: #c53030;
+    --orange-600: #dd6b20;
+    --btn-hover: #8b0000;
+}
+
+/*=============================*/
+/* = GLOBAL STYLE = */
+/*=============================*/
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', sans-serif;
+    background: linear-gradient(270deg, var(--red-800), var(--orange-600));
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+/* انيميشن الخلفية */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/*=============================*/
+/* = NAVBAR = */
+/*=============================*/
+.navbar {
+    position: sticky;
+    top: 0;
+    margin: 25px 0;
+    z-index: 999;
+    background: linear-gradient(270deg, var(--red-800), var(--orange-600));
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.25);
+}
+
+.navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.navbar .navbar-brand img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    transition: transform 0.5s ease;
+    margin-right: 10px;
+}
+
+.navbar .navbar-brand img:hover {
+    transform: rotate(360deg);
+}
+
+/*=============================*/
+/* = CARDS WRAPPER = */
+/*=============================*/
+.cards-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* الكاردات في النص */
+    gap: 20px; /* مسافة بين الكاردات */
+    max-width: 1020px; /* أقصى عرض للwrapper */
+    margin: 80px auto; /* يظل في الوسط مع مسافة فوق وتحت */
+    padding: 0 20px; /* مساحة جانبية ثابتة */
+}
+
+/*=============================*/
+/* = CARD = */
+/*=============================*/
+.custom-card {
+    width: 300px; /* حجم ثابت للكارد */
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.custom-card .main-img {
+    width: 100%;
+    height: auto; /* الحجم الطبيعي للصورة */
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+
+/*=============================*/
+/* = BUTTON = */
+/*=============================*/
+.custom-btn {
+    background-color: var(--orange-600);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    padding: 6px 15px;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+}
+
+.custom-btn:hover {
+    background-color: var(--btn-hover) !important;
+    transform: scale(1.05);
+    color: #fff;
+    opacity: 1;
+}
+
+.custom-btn:active {
+    transform: scale(0.95);
+    opacity: 1;
+}
+
+/*=============================*/
+/* = RESPONSIVE = */
+/*=============================*/
+/* الشاشات الكبيرة: 3 كاردات في الصف */
+@media (max-width: 1200px) {
+    .custom-card {
+        width: 300px; /* ثابت الحجم */
+    }
+}
+
+/* الشاشات المتوسطة Tablets: 2 كارد في الصف */
+@media (max-width: 992px) {
+    .custom-card {
+        width: 300px; /* ثابت الحجم */
+    }
+}
+
+/* الشاشات الصغيرة جدا Mobiles: 1 كارد في الصف */
+@media (max-width: 576px) {
+    .custom-card {
+        width: 300px; /* ثابت الحجم */
+    }
+}
